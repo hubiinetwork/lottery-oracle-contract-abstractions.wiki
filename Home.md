@@ -12,6 +12,15 @@
   * FractionalBalanceAllocator - [0x335cf6bd0fbAb68678AcA0450359a186f4c2735a](https://ropsten.etherscan.io/address/0x335cf6bd0fbAb68678AcA0450359a186f4c2735a#contracts)
 * ResolutionEngineOperator - [0xDB8aa428dF513d79B21D1734724b725e61700116](https://ropsten.etherscan.io/address/0xDB8aa428dF513d79B21D1734724b725e61700116#contracts)
 
+## Configuration
+
+* NaiveTotalResolutionEngine
+  * `amount = 1000` (I.e. the market will resolve if there is 1000 tokens staked in either direction)
+* AlphaBetaGammaResolutionEngine
+  * `alpha = 2` ("The total number of tokens staked on the market is more than alpha times the number of tokens posted for the Bounty")
+  * `beta = 60%` ("The percentage of tokens staked on either option across the market exceeds beta %") 
+  * `gamma = 3` ("The total number of addresses staking tokens exceeds gamma")
+
 ## Howto
 
 * Assure you own stake tokens by calling [StakeToken's `balanceOf()` function](https://ropsten.etherscan.io/address/0x28811814228F19b0026D3A6B643dC66E5db8a6a4#readContract)
