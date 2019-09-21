@@ -1,4 +1,6 @@
-# Suite of contracts for ongoing tests on Ropsten
+# Tests
+
+# Suite of contracts on Ropsten
 
 * Oracle - [0xdc6cc91DD9353F583194060FAebCf5904E9b9d62](https://ropsten.etherscan.io/address/0xdc6cc91DD9353F583194060FAebCf5904E9b9d62#contracts)
 * StakeToken - [0x28811814228F19b0026D3A6B643dC66E5db8a6a4](https://ropsten.etherscan.io/address/0x28811814228F19b0026D3A6B643dC66E5db8a6a4#contracts)
@@ -10,3 +12,15 @@
   * FractionalBalanceAllocator - [0x335cf6bd0fbAb68678AcA0450359a186f4c2735a](https://ropsten.etherscan.io/address/0x335cf6bd0fbAb68678AcA0450359a186f4c2735a#contracts)
 * ResolutionEngineOperator - [0xDB8aa428dF513d79B21D1734724b725e61700116](https://ropsten.etherscan.io/address/0xDB8aa428dF513d79B21D1734724b725e61700116#contracts)
 
+## Howto
+
+* Assure you own stake tokens by calling [StakeToken's `balanceOf()` function](https://ropsten.etherscan.io/address/0x28811814228F19b0026D3A6B643dC66E5db8a6a4#readContract)
+  * If you don't have stake tokens we'll mint for you. Current minters are Mark and Jens Ivar
+* Stake tokens by calling [Oracle's `stake(address _resolutionEngine, uint256 _verificationPhaseNumber, bool _status, uint256 _amount)` function](https://ropsten.etherscan.io/address/0xdc6cc91DD9353F583194060FAebCf5904E9b9d62#writeContract)
+* Call the metrics functions of the respective resolution engine ([NaiveTotalResolutionEngine](https://ropsten.etherscan.io/address/0xA80D3709A2DfeABb0Ff30B41Fad857630aD61E85#readContract) or [AlphaBetaGammaResolutionEngine](https://ropsten.etherscan.io/address/0x9eE4a10514Fb6441c40dae0E9219dab95e061373#readContract)). Also here you may check whether resolution criteria are met (`resolutionCriteriaMet`) and the amount needed to be staked in any of the two directions in order to meet the resolution criteria (`resolutionDeltaAmount()`).
+* When a phase/market is resolved this may be verified by a bump in the resolution engine's `verificationPhaseNumber`
+* You may also inspect the state of both open and closed verification phases by the resolution engine's function `verificationPhaseByPhaseNumber()`
+  * Values of `state`: `0` = unopened, `1` = opened (i.e. active, accepting stakes), `2` = closed
+  * Values of `result`: `0`= null (no result), `1` = true, `2` = false
+* You may stage payout with [Oracle's function `stagePayout(address _resolutionEngine, uint256 _firstVerificationPhaseNumber, uint256 _lastVerificationPhaseNumber)`](https://ropsten.etherscan.io/address/0xdc6cc91DD9353F583194060FAebCf5904E9b9d62#writeContract)
+* Finally you may withdraw with [Oracle's function `withdraw(address _resolutionEngine, uint256 _amount)`](https://ropsten.etherscan.io/address/0xdc6cc91DD9353F583194060FAebCf5904E9b9d62#writeContract)
